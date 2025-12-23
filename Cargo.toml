@@ -1,0 +1,47 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/ui",
+    "crates/feather",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["FeatherIDE Team"]
+
+[workspace.dependencies]
+# TUI
+ratatui = "0.29"
+crossterm = "0.28"
+
+# Text
+ropey = "1.6"
+
+# Terminal
+portable-pty = "0.8"
+
+# Unicode
+unicode-width = "0.2"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "2.0"
+
+# Internal crates
+feather-core = { path = "crates/core" }
+feather-ui = { path = "crates/ui" }
+
+# Release profile optimized for size and memory
+[profile.release]
+opt-level = "z"       # Optimize for size
+lto = true            # Link-time optimization
+codegen-units = 1     # Better optimization
+panic = "abort"       # Smaller binary, no unwinding
+strip = true          # Strip symbols

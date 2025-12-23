@@ -1,0 +1,13 @@
+[package]
+name = "feather-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "TUI components for FeatherIDE"
+
+[dependencies]
+feather-core.workspace = true
+ratatui.workspace = true
+crossterm.workspace = true
+anyhow.workspace = true
+cli-clipboard = "0.4"

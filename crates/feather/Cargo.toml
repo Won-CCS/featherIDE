@@ -1,0 +1,17 @@
+[package]
+name = "feather"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "FeatherIDE - Ultra-lightweight IDE for AI-assisted coding"
+
+[[bin]]
+name = "feather"
+path = "src/main.rs"
+
+[dependencies]
+feather-core.workspace = true
+feather-ui.workspace = true
+ratatui.workspace = true
+anyhow.workspace = true
+crossterm.workspace = true

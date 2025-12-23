@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cargo build:*)",
+      "Bash(cargo test:*)",
+      "Bash(powershell -Command \"Start-Process -FilePath ''target\\\\release\\\\feather.exe'' -ArgumentList ''.'' -PassThru | ForEach-Object { Start-Sleep -Seconds 2; Get-Process -Id $_.Id | Select-Object Name, @{N=''WorkingSet\\(MB\\)'';E={$_.WorkingSet64/1MB}}, @{N=''Private\\(MB\\)'';E={$_.PrivateMemorySize64/1MB}}; Stop-Process -Id $_.Id -Force }\")",
+      "Bash(powershell:*)",
+      "Bash(del test_run.ps1)",
+      "Bash(wc:*)",
+      "Bash(timeout /t 1 /nobreak)",
+      "Bash(start targetreleasefeather.exe .)",
+      "Bash(cmd /c \"start target\\\\release\\\\feather.exe .\")",
+      "Bash(taskkill:*)",
+      "Bash(dir \"C:\\\\Users\\\\atsum\\\\GitHub\\\\featherIDE\" /B)",
+      "Bash(tree:*)",
+      "Bash(tasklist /FI \"IMAGENAME eq feather.exe\" /FO TABLE)",
+      "Bash(dir:*)",
+      "Bash(cmd /c:*)",
+      "Bash(git add:*)"
+    ]
+  }
+}
